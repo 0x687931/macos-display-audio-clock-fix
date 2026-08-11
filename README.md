@@ -1,7 +1,8 @@
-# macOS Display Audio Clock Fix
+# macOS HDMI / DisplayPort Audio Crackling Fix
 
 An experimental, reversible workaround for crackling, stuttering, or dropped
-audio frames from HDMI and DisplayPort displays on Apple Silicon Macs.
+audio frames from HDMI and DisplayPort external monitors, TVs, docks, and USB-C
+adapters on Apple Silicon Macs, including systems running macOS Tahoe 26.
 
 The tool creates a standard CoreAudio aggregate output called **Clocked Display
 Audio**. The Mac's built-in speakers provide the stable clock, while CoreAudio
@@ -10,6 +11,22 @@ applications still play through the display on channels 1–2.
 
 It does not patch macOS, install a driver, modify system files, collect data, or
 make network requests.
+
+## Symptoms
+
+This workaround is intended for the specific case where built-in audio is clean
+but an external display-audio output crackles, pops, stutters, becomes garbled,
+or drops frames. On affected systems, Console can contain one or more of these
+signatures:
+
+- `HALS_OverloadMessage: Overload possibly due to safety violation`
+- `TimeStampOutOfLine`
+- `Sample time is not consecutive`
+- an affected endpoint provided by `DCPAVAudioDriver`
+
+Those records point to a CoreAudio or display-audio clock/timeline failure. They
+do not, by themselves, prove that the USB bus, HDMI cable, CPU, or application
+is overloaded.
 
 ## Requirements
 
